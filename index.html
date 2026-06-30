@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Distribución y Aplicación de la Normativa Peruana en PTAR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- BOTÓN MENÚ MÓVIL -->
+<!-- ============================================================ -->
+<button id="menuToggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+<div id="navOverlay" class="nav-overlay"></div>
+
+<div class="app">
+
+  <!-- ============================================================ -->
+  <!-- BARRA LATERAL DE NAVEGACIÓN -->
+  <!-- ============================================================ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark">PTAR</span>
+      <span class="brand-sub">Normativa por componente</span>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="text" id="searchInput" placeholder="Buscar norma, parámetro o capítulo…" autocomplete="off">
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <button class="nav-item" data-target="portada">
+        <span class="nav-ico">●</span> Portada
+      </button>
+      <button class="nav-item" data-target="presentacion">
+        <span class="nav-ico">●</span> Presentación
+      </button>
+      <button class="nav-item" data-target="marco">
+        <span class="nav-ico">●</span> Marco conceptual
+      </button>
+
+      <div class="nav-group-label">Las cuatro zonas del sistema</div>
+
+      <button class="nav-item zone-coleccion" data-target="cap01">
+        <span class="nav-ico">1</span> Colección domiciliaria
+      </button>
+      <button class="nav-item zone-ingreso" data-target="cap02">
+        <span class="nav-ico">2</span> Ingreso a la PTAR
+      </button>
+
+      <div class="nav-group-label">Proceso interno · tres líneas</div>
+
+      <button class="nav-item zone-agua" data-target="cap03">
+        <span class="nav-ico">3a</span> Línea de agua
+      </button>
+      <button class="nav-item zone-lodos" data-target="cap05">
+        <span class="nav-ico">3b</span> Línea de lodos
+      </button>
+      <button class="nav-item zone-gases" data-target="cap06">
+        <span class="nav-ico">3c</span> Línea de gases
+      </button>
+
+      <button class="nav-item zone-salida" data-target="cap04">
+        <span class="nav-ico">4</span> Salida y cuerpo receptor
+      </button>
+
+      <div class="nav-group-label">Síntesis</div>
+
+      <button class="nav-item" data-target="cap07">
+        <span class="nav-ico">●</span> Mapa integrado
+      </button>
+      <button class="nav-item nav-item--highlight" data-target="valores">
+        <span class="nav-ico">⬛</span> Cuadro de valores máximos
+      </button>
+      <button class="nav-item" data-target="cap08">
+        <span class="nav-ico">●</span> Interpretación general
+      </button>
+      <button class="nav-item" data-target="anexos">
+        <span class="nav-ico">●</span> Anexos
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <p>CIV326 · Plantas de tratamiento de aguas</p>
+      <p>EP Ingeniería Civil — UNA Puno</p>
+    </div>
+  </aside>
+
+  <!-- ============================================================ -->
+  <!-- CONTENIDO PRINCIPAL -->
+  <!-- ============================================================ -->
+  <main class="content" id="content">
+
+    <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+    <!-- ============================== PORTADA ============================== -->
+    <section class="view" id="portada" data-zone="neutral">
+      <div class="cover">
+        <p class="cover-eyebrow">Trabajo encargado · CIV326 Plantas de Tratamiento de Aguas</p>
+        <h1 class="cover-title">Distribución y Aplicación de la Normativa Peruana<br>en Plantas de Tratamiento de Aguas Residuales <span class="cover-acronym">(PTAR)</span></h1>
+        <p class="cover-subtitle">Un marco interpretativo por componente: de la conexión domiciliaria al cuerpo receptor</p>
+
+        <div class="cover-image">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Stickney%20Water%20Reclamation%20Plant.jpg?width=1400" alt="Vista aérea de una planta de tratamiento de aguas residuales">
+          <span class="cover-image-caption">Planta de tratamiento de aguas residuales — vista aérea de las distintas unidades de proceso. Fuente: Wikimedia Commons.</span>
+        </div>
+
+        <div class="cover-tags">
+          <span class="tag tag-agua">Línea de agua</span>
+          <span class="tag tag-lodos">Línea de lodos</span>
+          <span class="tag tag-gases">Línea de gases</span>
+        </div>
+
+        <div class="cover-grid">
+          <div class="cover-card">
+            <h3>Integrantes</h3>
+            <ul class="team-list">
+              <li>Jinchuña Salamanca, Ronald</li>
+              <li>Gonzales Chirinos, Royer</li>
+              <li>Rojas Yana, Dany José</li>
+              <li>Zaga Quispe, Luis Ángel</li>
+              <li>Quispe Zárate, Samuel L.</li>
+            </ul>
+          </div>
+          <div class="cover-card">
+            <h3>Datos del curso</h3>
+            <dl class="meta-list">
+              <dt>Curso</dt><dd>CIV326 — Plantas de Tratamiento de Aguas</dd>
+              <dt>Escuela Profesional</dt><dd>Ingeniería Civil</dd>
+              <dt>Universidad</dt><dd>Universidad Nacional del Altiplano</dd>
+              <dt>Fecha</dt><dd>30 de junio de 2026</dd>
+            </dl>
+          </div>
+        </div>
+
+        <p class="cover-disclaimer">Documento elaborado con fines técnico-académicos. Las referencias normativas citadas deben verificarse en sus textos vigentes y actualizados ante la entidad competente (MINAM, ANA, SUNASS, Ministerio de Vivienda, Construcción y Saneamiento, OEFA) antes de su aplicación a un caso concreto.</p>
+
+        <button class="cta-button" data-target="presentacion">Comenzar lectura ↓</button>
+      </div>
+
+      <!-- DIAGRAMA INTERACTIVO: LAS CUATRO ZONAS -->
+      <div class="zones-diagram">
+        <h2 class="zones-title">Cómo está organizado este trabajo</h2>
+        <p class="zones-intro">La normativa de una PTAR no se lee como una lista de decretos: se lee según el lugar físico y funcional del sistema en el que cada norma actúa. Toque cada zona para ir directamente al capítulo correspondiente.</p>
+
+        <div class="zones-row">
+          <button class="zone-card zone-card--coleccion" data-target="cap01">
+            <span class="zone-num">1</span>
+            <span class="zone-name">Colección domiciliaria</span>
+            <span class="zone-desc">Vivienda → red de alcantarillado</span>
+          </button>
+          <span class="zone-arrow">→</span>
+          <button class="zone-card zone-card--ingreso" data-target="cap02">
+            <span class="zone-num">2</span>
+            <span class="zone-name">Ingreso a la PTAR</span>
+            <span class="zone-desc">Control del afluente</span>
+          </button>
+          <span class="zone-arrow">→</span>
+          <button class="zone-card zone-card--proceso" data-target="cap03">
+            <span class="zone-num">3</span>
+            <span class="zone-name">Proceso interno</span>
+            <span class="zone-desc">Agua · Lodos · Gases</span>
+          </button>
+          <span class="zone-arrow">→</span>
+          <button class="zone-card zone-card--salida" data-target="cap04">
+            <span class="zone-num">4</span>
+            <span class="zone-name">Salida y cuerpo receptor</span>
+            <span class="zone-desc">Efluente → ecosistema acuático</span>
+          </button>
+        </div>
+
+        <div class="lines-row">
+          <button class="line-chip line-chip--agua" data-target="cap03"><strong>Línea de agua</strong><span>D.S. 003-2010-MINAM (LMP)</span></button>
+          <button class="line-chip line-chip--lodos" data-target="cap05"><strong>Línea de lodos</strong><span>D.S. 015-2017-VIVIENDA (biosólidos)</span></button>
+          <button class="line-chip line-chip--gases" data-target="cap06"><strong>Línea de gases</strong><span>Sin estándar cuantitativo específico</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PRESENTACIÓN ============================== -->
+    <section class="view" id="presentacion" data-zone="neutral">
+      <p class="eyebrow">Presentación</p>
+      <h1>Una PTAR no se rige por una norma única</h1>
+
+      <p class="lead">Una Planta de Tratamiento de Aguas Residuales se rige por un <strong>conjunto articulado de normas</strong> que actúan en momentos distintos del proceso: antes de que el agua llegue a la planta, mientras se trata, cuando sale convertida en efluente, y en lo que ocurre con los subproductos sólidos (lodos) y gaseosos que el tratamiento genera.</p>
+
+      <p>El error más frecuente al estudiar este marco regulatorio es tratarlo como una lista plana de decretos y reglamentos. Ese enfoque oculta lo más importante: <strong>cada norma fue diseñada para responder a una pregunta distinta, en un punto distinto del sistema</strong>. La Ley de Recursos Hídricos no responde la misma pregunta que el Decreto Supremo de Límites Máximos Permisibles; el reglamento de biosólidos no responde la misma pregunta que el Estándar de Calidad Ambiental del agua.</p>
+
+      <p>Este trabajo propone, por tanto, una lectura <strong>espacial y secuencial</strong> de la normativa: se organiza según el lugar físico y funcional del sistema en el que cada norma despliega su efecto —colección, ingreso, proceso (agua, lodos, gases), salida y cuerpo receptor— y dentro de cada capítulo se ofrece, además de la cita normativa, una interpretación técnica y jurídica de su alcance, sus condiciones de aplicación y sus posibles tensiones con otras normas del sistema.</p>
+
+      <div class="callout callout-interpretacion">
+        <p class="callout-label">Cómo leer este documento</p>
+        <ol>
+          <li>Descripción técnica del componente.</li>
+          <li>Normas aplicables, citadas en recuadro normativo.</li>
+          <li>Interpretación normativa: alcance real, condiciones de aplicación y relación con otras normas.</li>
+          <li>Vacíos o tensiones normativas identificadas, cuando existen.</li>
+        </ol>
+      </div>
+
+      <p>Esta estructura permite pasar de la pregunta <em>«¿qué norma aplica aquí?»</em> a la pregunta, más relevante en la práctica profesional, de <em>«qué exige realmente esa norma, frente a qué otra norma debe articularse, y qué riesgo regulatorio queda abierto si no se cumple»</em>.</p>
+    </section>
+
+    <!-- ============================== CAP 00 — MARCO CONCEPTUAL ============================== -->
+    <section class="view" id="marco" data-zone="neutral">
+      <p class="eyebrow">Capítulo 0</p>
+      <h1>Marco conceptual</h1>
+      <p class="lead">Antes de distribuir la normativa por componentes, es necesario fijar un vocabulario común. La confusión más habitual en el análisis legal de una PTAR no nace de desconocer las normas, sino de no distinguir bien a qué objeto técnico se refiere cada una.</p>
+
+      <h2>¿Qué es una PTAR y por qué su regulación es fragmentada?</h2>
+
+      <div class="definition-box">
+        <p class="definition-label">Definición · Planta de Tratamiento de Aguas Residuales (PTAR)</p>
+        <p>Instalación o conjunto de instalaciones diseñadas para reducir la carga contaminante de las aguas residuales domésticas, municipales o industriales antes de su disposición final, mediante procesos físicos, químicos y biológicos organizados en líneas de tratamiento.</p>
+      </div>
+
+      <p>Una PTAR es, al mismo tiempo, una obra de infraestructura sanitaria, una fuente potencial de vertimiento a un cuerpo de agua, un generador de residuos sólidos (lodos) y, en algunos diseños, una fuente de emisiones gaseosas y olores. Cada una de esas cuatro naturalezas activa un régimen jurídico distinto:</p>
+
+      <ul class="check-list">
+        <li>Como <strong>infraestructura sanitaria</strong>, queda sujeta al marco del servicio de saneamiento (prestación, operación, calidad del servicio).</li>
+        <li>Como <strong>fuente de vertimiento</strong>, queda sujeta al régimen de recursos hídricos y a los Límites Máximos Permisibles (LMP).</li>
+        <li>Como <strong>generador de lodos</strong>, queda sujeta al régimen de reaprovechamiento de biosólidos o, en su defecto, al régimen general de residuos sólidos.</li>
+        <li>Como <strong>proyecto con impacto ambiental</strong>, queda sujeta al Sistema Nacional de Evaluación de Impacto Ambiental (SEIA) en su etapa de diseño, construcción o ampliación.</li>
+      </ul>
+
+      <div class="callout callout-interpretacion">
+        <p class="callout-label">Interpretación normativa</p>
+        <p>Esta fragmentación no es un defecto de técnica legislativa: refleja que la PTAR es un punto de intersección de cuatro políticas públicas distintas (saneamiento, recursos hídricos, gestión de residuos y gestión ambiental), cada una con su propia autoridad competente. Comprender la normativa de una PTAR exige, por tanto, identificar primero <em>qué rol</em> está cumpliendo el componente analizado en un momento dado, y solo después buscar la norma aplicable.</p>
+      </div>
+
+      <h2>Las cuatro zonas del sistema</h2>
+      <p>A efectos de este trabajo, el sistema completo —desde la vivienda hasta el cuerpo receptor— se organiza en cuatro zonas funcionales, que no necesariamente coinciden con límites prediales:</p>
+
+      <ol class="numbered-list">
+        <li><strong>Conexión domiciliaria y red colectora.</strong> Desde el punto de descarga del usuario hasta el ingreso al sistema de alcantarillado y su conducción hasta la PTAR.</li>
+        <li><strong>Ingreso a la PTAR.</strong> El punto de control del afluente: caudal, carga contaminante y compatibilidad con el diseño de la planta.</li>
+        <li><strong>Proceso interno de la PTAR.</strong> Subdividido en tres líneas paralelas: agua, lodos y gases.</li>
+        <li><strong>Salida de la PTAR y cuerpo receptor.</strong> El punto de vertimiento del efluente tratado y el ecosistema acuático que lo recibe.</li>
+      </ol>
+
+      <figure class="table-figure">
+        <table class="data-table data-table--zones">
+          <thead><tr><th>1. Colección</th><th>2. Ingreso</th><th>3. Proceso</th><th>4. Salida</th></tr></thead>
+          <tbody><tr><td>Vivienda → red</td><td>Afluente</td><td>Agua / Lodos / Gases</td><td>Efluente → cuerpo receptor</td></tr></tbody>
+        </table>
+        <figcaption>Cuadro 1. Las cuatro zonas funcionales del sistema de saneamiento, base de la estructura de este trabajo.</figcaption>
+      </figure>
+
+      <h2>Las tres líneas internas de la PTAR</h2>
+
+      <div class="definition-box definition-box--agua">
+        <p class="definition-label">Definición · Línea de agua</p>
+        <p>Secuencia de procesos —pretratamiento, tratamiento primario, secundario, terciario y desinfección— aplicados directamente sobre el flujo líquido para reducir su carga contaminante hasta un nivel compatible con el LMP de efluentes.</p>
+      </div>
+      <div class="definition-box definition-box--lodos">
+        <p class="definition-label">Definición · Línea de lodos</p>
+        <p>Conjunto de procesos —espesamiento, digestión, estabilización, deshidratación, almacenamiento y transporte— aplicados a los sólidos separados del agua residual, orientados a su estabilización y, de ser posible, a su transformación en biosólidos aprovechables.</p>
+      </div>
+      <div class="definition-box definition-box--gases">
+        <p class="definition-label">Definición · Línea de gases</p>
+        <p>Conjunto de medidas de control de olores, ventilación, captura de biogás (en digestión anaerobia) y emisiones asociadas a la descomposición de materia orgánica dentro de la planta.</p>
+      </div>
+
+      <div class="callout callout-interpretacion">
+        <p class="callout-label">Interpretación normativa</p>
+        <p>La normativa peruana especializada es asimétrica entre estas tres líneas: existe un decreto supremo específico para LMP de efluentes (línea de agua) y un reglamento específico para reaprovechamiento de lodos (línea de lodos), pero <strong>no existe</strong> un reglamento técnico dedicado exclusivamente a emisiones gaseosas u olores de PTAR. La línea de gases se regula, en consecuencia, por remisión al marco general de saneamiento y al SEIA, lo que genera un menor nivel de detalle técnico exigible y mayor discrecionalidad en la etapa de evaluación ambiental del proyecto.</p>
+      </div>
+
+      <h2>Conceptos jurídico-técnicos transversales</h2>
+
+      <h3>Afluente y efluente</h3>
+      <div class="definition-box">
+        <p class="definition-label">Definición · Afluente</p>
+        <p>El agua residual cruda que ingresa a la PTAR, antes de cualquier proceso de tratamiento.</p>
+      </div>
+      <div class="definition-box">
+        <p class="definition-label">Definición · Efluente</p>
+        <p>El agua que sale de la PTAR luego de haber sido sometida a los procesos de tratamiento, y que es objeto de control mediante LMP antes de su disposición final o reúso.</p>
+      </div>
+      <p>Esta distinción explica por qué el mismo flujo de agua está sujeto a estándares distintos según el punto de medición: el afluente se controla por compatibilidad operativa con el diseño de la planta, mientras que el efluente se controla por cumplimiento normativo (LMP) antes de la descarga.</p>
+
+      <h3>Límite Máximo Permisible (LMP) y Estándar de Calidad Ambiental (ECA)</h3>
+      <div class="definition-box">
+        <p class="definition-label">Definición · Límite Máximo Permisible (LMP)</p>
+        <p>Medida de la concentración o del grado de elementos, sustancias o parámetros físicos, químicos y biológicos que caracterizan a un efluente, cuyo incumplimiento causa o puede causar daños a la salud o al ambiente. Se aplica directamente sobre la fuente emisora —en este caso, la PTAR.</p>
+      </div>
+      <div class="definition-box">
+        <p class="definition-label">Definición · Estándar de Calidad Ambiental (ECA) para agua</p>
+        <p>Medida que establece el nivel de concentración de parámetros en el cuerpo de agua receptor, que no representa riesgo significativo para la salud de las personas ni para el ambiente. Se aplica sobre el ecosistema receptor, no sobre la fuente.</p>
+      </div>
+
+      <div class="callout callout-interpretacion">
+        <p class="callout-label">Interpretación normativa</p>
+        <p>LMP y ECA no son intercambiables ni redundantes: el LMP es una obligación de <em>cumplimiento directo</em> para el titular de la PTAR (se mide en el punto de descarga), mientras que el ECA es un <em>referente de calidad ambiental</em> usado por la autoridad para evaluar el estado del cuerpo receptor y, en su caso, sustentar medidas adicionales si la suma de vertimientos —incluso cumpliendo cada uno su LMP individual— deteriora la calidad del cuerpo de agua. Cumplir el LMP no garantiza automáticamente el cumplimiento del ECA en el cuerpo receptor cuando existen múltiples fuentes de vertimiento o caudales ecológicos insuficientes.</p>
+      </div>
+
+      <h3>Vertimiento, autorización y reúso</h3>
+      <div class="definition-box">
+        <p class="definition-label">Definición · Vertimiento</p>
+        <p>Descarga de agua residual tratada (o, excepcionalmente, no tratada) en un cuerpo natural de agua continental o marina, sujeta a autorización de la Autoridad Nacional del Agua (ANA) conforme a la Ley de Recursos Hídricos.</p>
+      </div>
+      <p>El vertimiento es el acto jurídico que conecta la <strong>salida de la PTAR</strong> con el <strong>cuerpo receptor</strong>: requiere que el efluente cumpla el LMP del sector, pero la autorización de vertimiento es un acto administrativo independiente y adicional al cumplimiento del LMP.</p>
+
+      <h3>Biosólido</h3>
+      <div class="definition-box">
+        <p class="definition-label">Definición · Biosólido</p>
+        <p>Lodo de PTAR que ha sido sometido a un proceso de tratamiento y estabilización que permite su reaprovechamiento —por ejemplo, en actividades agrícolas, forestales o de recuperación de suelos— bajo condiciones sanitarias y ambientales controladas.</p>
+      </div>
+      <div class="callout callout-interpretacion">
+        <p class="callout-label">Interpretación normativa</p>
+        <p>No todo lodo es biosólido: la conversión de lodo en biosólido es un <em>estado jurídico</em> alcanzado únicamente cuando se cumplen los parámetros de calidad y el procedimiento de certificación que establece el reglamento de reaprovechamiento. Mientras no se acredite esa condición, el lodo permanece bajo el régimen general de residuos sólidos.</p>
+      </div>
+
+      <h2>Jerarquía y articulación de las fuentes normativas</h2>
+      <ol class="numbered-list">
+        <li><strong>Constitución Política</strong> — derecho a un ambiente equilibrado y a la salud.</li>
+        <li><strong>Leyes y Decretos Legislativos</strong> — Ley de Recursos Hídricos (Ley N.° 29338), Decreto Legislativo N.° 1280 (marco del servicio de saneamiento), Ley General de Residuos Sólidos.</li>
+        <li><strong>Reglamentos (Decretos Supremos)</strong> — reglamento del D. Leg. 1280, reglamento de la Ley de Recursos Hídricos, D.S. N.° 003-2010-MINAM (LMP de efluentes de PTAR), D.S. N.° 004-2017-MINAM (ECA para agua), D.S. N.° 015-2017-VIVIENDA (reaprovechamiento de lodos).</li>
+        <li><strong>Normas técnicas sectoriales</strong> — Norma OS.090 del Reglamento Nacional de Edificaciones.</li>
+        <li><strong>Resoluciones, directivas y protocolos</strong> — protocolos de monitoreo de biosólidos, resoluciones ministeriales.</li>
+      </ol>
+
+      <div class="callout callout-interpretacion">
+        <p class="callout-label">Interpretación normativa</p>
+        <p>Esta jerarquía resuelve los conflictos aparentes entre normas: cuando dos disposiciones parecen contradecirse, prevalece la de rango superior; y cuando dos normas del mismo rango regulan la misma materia, prevalece la especial sobre la general y la posterior sobre la anterior. Por eso, frente a la PTAR, el D.S. N.° 003-2010-MINAM (especial, sobre LMP de efluentes) prevalece, en lo referido al control del efluente, sobre disposiciones generales del reglamento de la Ley de Recursos Hídricos, sin excluir su aplicación complementaria en lo referido a la autorización de vertimiento.</p>
+      </div>
+
+      <h2>Autoridades competentes</h2>
+      <figure class="table-figure">
+        <table class="data-table">
+          <thead><tr><th>Autoridad</th><th>Ámbito de competencia relevante para la PTAR</th></tr></thead>
+          <tbody>
+            <tr><td>SUNASS</td><td>Regulación tarifaria y supervisión de la prestación del servicio de saneamiento.</td></tr>
+            <tr><td>Prestadoras de saneamiento (EPS/operadores)</td><td>Operación directa de la PTAR y cumplimiento de las obligaciones técnicas de diseño y funcionamiento.</td></tr>
+            <tr><td>MINAM</td><td>Aprobación de LMP de efluentes y ECA para agua; rectoría del SEIA y del sector ambiental.</td></tr>
+            <tr><td>ANA</td><td>Autorización de vertimientos y administración del recurso hídrico (Ley N.° 29338).</td></tr>
+            <tr><td>OEFA y entidades de fiscalización ambiental</td><td>Supervisión, fiscalización y sanción por incumplimiento de LMP y obligaciones ambientales.</td></tr>
+            <tr><td>Ministerio de Vivienda, Construcción y Saneamiento</td><td>Normas técnicas de diseño (OS.090) y reglamento de reaprovechamiento de lodos.</td></tr>
+            <tr><td>Municipalidades y autoridad de residuos sólidos</td><td>Gestión de residuos sólidos cuando el lodo no califica como biosólido.</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Cuadro 2. Autoridades competentes según el componente del sistema.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================== CAP 01 — COLECCIÓN ============================== -->
+    <section class="view" id="cap01" data-zone="coleccion">
+      <p class="eyebrow zone-eyebrow zone-eyebrow--coleccion">Capítulo 1 · Zona 1</p>
+      <h1>Conexión domiciliaria y red colectora</h1>
+
+      <figure class="chapter-image">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/SanitarySewerManhole.JPG?width=1200" alt="Buzón de inspección de una red de alcantarillado sanitario">
+        <figcaption>Buzón de inspección de la red colectora: el punto donde la normativa empieza a regular la calidad y compatibilidad del aporte de cada usuario. Fuente: Wikimedia Commons.</figcaption>
+      </figure>
+
+      <h2>Descripción técnica del componente</h2>
+      <p>Esta es la primera zona del sistema: comprende el punto de descarga de cada usuario —vivienda, comercio o industria— hasta su ingreso y conducción por la red pública de alcantarillado, hasta el punto en que dicha red entrega el flujo a la PTAR. En esta zona no existe todavía tratamiento alguno; lo que se regula es la <strong>calidad y compatibilidad del aporte</strong> de cada usuario con la capacidad del sistema colector y, más adelante, con la capacidad de tratamiento de la planta.</p>
+
+      <h2>Normas aplicables</h2>
+      <div class="norma-box">
+        <p class="norma-title">Decreto Legislativo N.° 1280 y su reglamento</p>
+        <p>Marco general que regula la prestación de los servicios de saneamiento —incluido el servicio de alcantarillado sanitario—, las obligaciones de los prestadores y las condiciones de las conexiones domiciliarias.</p>
+      </div>
+      <div class="norma-box">
+        <p class="norma-title">Ley N.° 29338, Ley de Recursos Hídricos, y su reglamento</p>
+        <p>Aplica cuando la red colectora conduce, en última instancia, a un vertimiento que requiere autorización de la Autoridad Nacional del Agua, o cuando el sistema capta o afecta cuerpos de agua naturales en su trazo.</p>
+      </div>
+
+      <h2>Interpretación normativa</h2>
+      <div class="callout callout-interpretacion">
+        <p class="callout-label">Interpretación normativa</p>
+        <p>En esta zona, el objeto regulado no es la calidad ambiental del agua, sino la <strong>relación contractual y técnica</strong> entre el usuario y el prestador del servicio: condiciones de conexión, parámetros de descarga permitidos al alcantarillado (por ejemplo, restricciones para descargas industriales con alta carga de grasas, sólidos o sustancias que puedan dañar la red o inhibir el tratamiento biológico posterior) y responsabilidades de mantenimiento.</p>
+        <p>El Decreto Legislativo N.° 1280 y su reglamento son la norma rectora porque regulan la prestación del servicio como tal: definen quién puede prestar el servicio de alcantarillado, bajo qué condiciones técnicas se admite una conexión y qué controles puede imponer el prestador sobre los efluentes no domésticos antes de admitirlos en la red. Esta es la base jurídica que permite, por ejemplo, exigir pretratamiento a un usuario industrial antes de su conexión a la red pública.</p>
+        <p>La Ley de Recursos Hídricos entra en esta zona solo de forma indirecta o eventual: cuando el trazado de la red colectora cruza, capta o de algún modo interactúa con un cuerpo de agua natural, o cuando se evalúa el sistema completo —incluyendo la red— como parte de un proyecto sujeto a autorización de uso o vertimiento de agua.</p>
+      </div>
+
+      <div class="callout callout-vacio">
+        <p class="callout-label">Vacío o tensión normativa</p>
+        <p>En esta etapa <strong>no corresponde aplicar todavía el LMP de efluentes de PTAR</strong> (D.S. N.° 003-2010-MINAM), porque ese estándar se mide en el punto de salida de la planta, no en la red colectora. Aplicar el LMP de PTAR a un punto de la red colectora constituye un error técnico-normativo frecuente en informes y estudios que conviene evitar: la red colectora se rige por parámetros de admisión al alcantarillado (a definir por el prestador conforme al D. Leg. 1280), no por LMP de efluente final.</p>
+      </div>
+
+      <h2>Relación con los demás componentes</h2>
+      <p>Lo que ocurre en esta zona condiciona directamente la zona siguiente (ingreso a la PTAR): un control deficiente de los aportes industriales o comerciales en la red colectora —por ejemplo, descargas con metales pesados, grasas o pH extremo no controlado en origen— puede comprometer el tratamiento biológico de la planta y, en consecuencia, dificultar el cumplimiento del LMP en la salida. Por ello, aunque el marco normativo de esta zona es el más general, su correcta aplicación es preventiva respecto de toda la cadena de cumplimiento posterior.</p>
+    </section>
+
+    <!-- ============================== CAP 02 — INGRESO ============================== -->
+    <section class="view" id="cap02" data-zone="ingreso">
+      <p class="eyebrow zone-eyebrow zone-eyebrow--ingreso">Capítulo 2 · Zona 2</p>
+      <h1>Ingreso a la PTAR: control del afluente</h1>
+
+      <figure class="chapter-image">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wastewater%20Clarifiers.jpg?width=1200" alt="Unidades de tratamiento donde ingresa y se controla el afluente">
+        <figcaption>Unidades de control y pretratamiento: el punto donde se verifica la compatibilidad del caudal y la carga contaminante del afluente con el diseño de la planta. Fuente: Wikimedia Commons.</figcaption>
+      </figure>
+
+      <h2>Descripción técnica del componente</h2>
+      <p>El punto de ingreso a la PTAR es el lugar donde la red colectora entrega el flujo de agua residual cruda —el afluente— a la planta. Aquí se controlan tres variables críticas para el diseño y la operación: el <strong>caudal</strong> (compatible con la capacidad hidráulica de la planta), la <strong>carga contaminante</strong> (compatible con la capacidad de tratamiento biológico o físico-químico diseñada) y la <strong>variabilidad</strong> de ambos parámetros en el tiempo.</p>
+
+      <h2>Normas aplicables</h2>
+      <div class="norma-box">
+        <p class="norma-title">Reglamento del Decreto Legislativo N.° 1280 y normativa técnica del sector saneamiento</p>
+        <p>Sustenta la obligación del prestador de operar adecuadamente la infraestructura sanitaria, incluida la medición de caudales de afluente y efluente como parte del control operativo de la planta.</p>
+      </div>
+      <div class="norma-box">
+        <p class="norma-title">Marco de saneamiento y régimen de recursos hídricos, para descargas especiales</p>
+        <p>Permite exigir control y compatibilidad de descargas no domésticas (industriales, comerciales) con el sistema, de modo que no se comprometa el proceso biológico o físico-químico de la PTAR.</p>
+      </div>
+
+      <h2>Interpretación normativa</h2>
+      <div class="callout callout-interpretacion">
+        <p class="callout-label">Interpretación normativa</p>
+        <p>El control del afluente cumple una función esencialmente <strong>operativa y preventiva</strong>, no sancionadora: su objetivo es asegurar que la planta reciba un flujo dentro de los parámetros de diseño, de modo que el tratamiento posterior pueda efectivamente alcanzar el LMP exigido en la salida. Por eso la base normativa de esta etapa no es un estándar ambiental específico, sino el deber general de operación adecuada de la infraestructura sanitaria que impone el D. Leg. 1280 y su reglamento.</p>
+        <p>Cuando el afluente incluye descargas especiales —de usuarios no domésticos conectados a la red—, el prestador del servicio de saneamiento tiene base normativa para exigir pretratamiento previo o rechazar la conexión si la descarga compromete el proceso biológico de la planta. Esta facultad de control en el punto de ingreso es, en la práctica, la principal herramienta preventiva del sistema.</p>
+      </div>
+
+      <div class="callout callout-vacio">
+        <p class="callout-label">Vacío o tensión normativa</p>
+        <p>En esta etapa <strong>tampoco se aplica el Estándar de Calidad Ambiental (ECA) del agua</strong>, porque ese estándar corresponde, por definición, al cuerpo receptor y no al afluente de una planta de tratamiento. La confusión entre afluente y cuerpo receptor es un segundo error técnico-normativo recurrente: el afluente se evalúa por su compatibilidad operativa con el diseño de la PTAR, mientras que el ECA evalúa la calidad del ecosistema acuático aguas abajo del vertimiento. Son instrumentos de naturaleza distinta que no deben sustituirse entre sí.</p>
+      </div>
+
+      <h2>Relación con los demás componentes</h2>
+      <p>El control del afluente es la <em>bisagra</em> entre la red colectora y el proceso interno de tratamiento. Un sistema de monitoreo de caudal y carga en el ingreso permite, además, sustentar técnicamente —ante la autoridad de fiscalización— las causas de un eventual incumplimiento del LMP en la salida cuando este se origina en variaciones del afluente ajenas al control operativo razonable del prestador.</p>
+    </section>
+
+    <!-- ============================== CAP 03 — LÍNEA DE AGUA ============================== -->
+    <section class="view" id="cap03" data-zone="agua">
+      <p class="eyebrow zone-eyebrow zone-eyebrow--agua">Capítulo 3 · Línea de agua</p>
+      <h1>Línea de agua: tratamiento dentro de la PTAR</h1>
+
+      <figure class="chapter-image">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aeration%20tank%20activated%20sludge%20process%20STP%20Bengaluru%20India.jpg?width=1200" alt="Tanque de aireación de un proceso de lodos activados">
+        <figcaption>Tanque de aireación del tratamiento secundario (proceso biológico de lodos activados). Fuente: Wikimedia Commons.</figcaption>
+      </figure>
+
+      <h2>Descripción técnica del componente</h2>
+      <p>La línea de agua es el proceso de tratamiento propiamente dicho: pretratamiento (rejas, desarenadores), tratamiento primario (sedimentación), tratamiento secundario (proceso biológico), tratamiento terciario (si el diseño lo exige) y desinfección final. Es la línea central de la PTAR, sobre la que recae la mayor exigencia técnica y normativa del sistema.</p>
+
+      <h2>Normas aplicables</h2>
+      <div class="norma-box">
+        <p class="norma-title">Decreto Legislativo N.° 1280 y su reglamento</p>
+        <p>Marco general del servicio de saneamiento, aplicable a la operación de la línea de tratamiento como componente de la infraestructura sanitaria.</p>
+      </div>
+      <div class="norma-box">
+        <p class="norma-title">Norma técnica OS.090 del Reglamento Nacional de Edificaciones</p>
+        <p>Norma de referencia para el diseño y los componentes de la planta: criterios de dimensionamiento, selección de procesos y parámetros de diseño según el caudal y la carga de diseño previstos.</p>
+      </div>
+      <div class="norma-box norma-box--central">
+        <p class="norma-title">Decreto Supremo N.° 003-2010-MINAM <span class="norma-pill">Norma central</span></p>
+        <p>Fija los Límites Máximos Permisibles (LMP) para los efluentes de PTAR domésticas o municipales. Es la norma central para verificar que el agua tratada que sale de la planta cumpla los límites exigibles antes de su disposición final. <a href="#valores" class="inline-link" data-target="valores">Ver tabla de valores →</a></p>
+      </div>
+
+      <h2>Interpretación normativa</h2>
+      <div class="callout callout-interpretacion">
+        <p class="callout-label">Interpretación normativa</p>
+        <p>La línea de agua está sujeta a un régimen normativo de <strong>doble naturaleza</strong>: por un lado, una norma de <em>diseño</em> (OS.090), que define cómo debe construirse y dimensionarse la planta para que sea técnicamente capaz de tratar la carga prevista; por otro, una norma de <em>resultado</em> (D.S. N.° 003-2010-MINAM), que define qué calidad debe alcanzar el agua tratada, independientemente de qué tecnología específica se haya usado para lograrlo.</p>
+        <p>Esta distinción es relevante en términos de responsabilidad: el cumplimiento de la norma de diseño (OS.090) no exime, por sí solo, del cumplimiento de la norma de resultado (LMP). Una planta puede estar construida conforme a la norma técnica de diseño y, sin embargo, incumplir el LMP si la operación, el mantenimiento o las condiciones reales del afluente difieren de lo previsto en el diseño original.</p>
+        <p>El D.S. N.° 003-2010-MINAM, al fijar LMP diferenciados según el tipo de cuerpo receptor y el tipo de PTAR (existente o nueva), introduce además un criterio de gradualidad: las plantas existentes a la fecha de la norma cuentan, según sus disposiciones transitorias, con plazos de adecuación distintos a los exigidos para plantas nuevas.</p>
+      </div>
+
+      <h2>Cuadro síntesis de la línea de agua</h2>
+      <figure class="table-figure">
+        <table class="data-table">
+          <thead><tr><th>Etapa del proceso</th><th>Función técnica</th></tr></thead>
+          <tbody>
+            <tr><td>Pretratamiento</td><td>Remoción de sólidos gruesos, arenas y grasas que puedan dañar equipos o procesos posteriores.</td></tr>
+            <tr><td>Tratamiento primario</td><td>Sedimentación de sólidos suspendidos.</td></tr>
+            <tr><td>Tratamiento secundario</td><td>Reducción biológica de materia orgánica (DBO, DQO).</td></tr>
+            <tr><td>Tratamiento terciario</td><td>Remoción adicional de nutrientes (nitrógeno, fósforo) u otros parámetros, según exigencia del cuerpo receptor.</td></tr>
+            <tr><td>Desinfección</td><td>Reducción de organismos patógenos antes de la descarga o el reúso.</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Cuadro 3. Etapas típicas de la línea de agua y su función técnica.</figcaption>
+      </figure>
+
+      <h2>Relación con los demás componentes</h2>
+      <p>La línea de agua recibe el afluente controlado en el ingreso y entrega el efluente que será objeto de control en la salida. Es, además, el origen físico de la línea de lodos: todo lodo generado en los procesos de sedimentación y tratamiento biológico de esta línea pasa a regirse por el marco normativo específico de reaprovechamiento de lodos.</p>
+    </section>
+
+    <!-- ============================== CAP 04 — SALIDA Y CUERPO RECEPTOR ============================== -->
+    <section class="view" id="cap04" data-zone="salida">
+      <p class="eyebrow zone-eyebrow zone-eyebrow--salida">Capítulo 4 · Zona 4</p>
+      <h1>Salida de la PTAR y cuerpo receptor</h1>
+
+      <figure class="chapter-image">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vista%20de%20Puno%20y%20el%20Titicaca%2C%20Per%C3%BA%2C%202015-08-01%2C%20DD%2061.JPG?width=1200" alt="Vista del lago Titicaca desde Puno">
+        <figcaption>Un cuerpo de agua receptor —como el lago Titicaca— es evaluado mediante el Estándar de Calidad Ambiental (ECA), no mediante el LMP individual de cada PTAR que vierte sobre él. Fuente: Wikimedia Commons.</figcaption>
+      </figure>
+
+      <h2>Descripción técnica del componente</h2>
+      <p>Esta zona comprende dos momentos jurídicamente distintos aunque físicamente contiguos: el <strong>punto de descarga del efluente</strong> (la salida física de la PTAR) y el <strong>cuerpo receptor</strong> (el río, laguna, mar o canal que recibe esa descarga). Aunque ambos suelen analizarse juntos, cada uno está sujeto a un estándar normativo de naturaleza distinta.</p>
+
+      <h2>Normas aplicables en el punto de descarga</h2>
+      <div class="norma-box norma-box--central">
+        <p class="norma-title">Decreto Supremo N.° 003-2010-MINAM <span class="norma-pill">LMP</span></p>
+        <p>Continúa siendo la norma central en este punto: el efluente debe cumplir los LMP fijados para PTAR domésticas o municipales antes de su descarga.</p>
+      </div>
+      <div class="norma-box">
+        <p class="norma-title">Ley N.° 29338, Ley de Recursos Hídricos, y su reglamento</p>
+        <p>Regula el vertimiento como acto administrativo independiente: toda descarga a un cuerpo de agua natural requiere autorización de la Autoridad Nacional del Agua (ANA), coordinada con la verificación del cumplimiento del LMP sectorial.</p>
+      </div>
+
+      <h2>Normas aplicables en el cuerpo receptor</h2>
+      <div class="norma-box norma-box--central">
+        <p class="norma-title">Decreto Supremo N.° 004-2017-MINAM <span class="norma-pill">ECA</span></p>
+        <p>Aprueba los Estándares de Calidad Ambiental (ECA) para agua. En el cuerpo receptor ya no se evalúa el efluente individual de la PTAR, sino la calidad ambiental del cuerpo de agua en su conjunto, considerando todas las fuentes que sobre él inciden. <a href="#valores" class="inline-link" data-target="valores">Ver tabla de valores →</a></p>
+      </div>
+
+      <h2>Interpretación normativa</h2>
+      <div class="callout callout-interpretacion">
+        <p class="callout-label">Interpretación normativa</p>
+        <p>Conviene distinguir con precisión tres obligaciones que coexisten en esta zona y que con frecuencia se confunden entre sí:</p>
+        <ol>
+          <li><strong>Cumplir el LMP</strong> (D.S. N.° 003-2010-MINAM): obligación de resultado sobre la calidad del efluente, exigible directamente al titular de la PTAR, verificable mediante monitoreo en el punto de descarga.</li>
+          <li><strong>Contar con autorización de vertimiento</strong> (Ley N.° 29338 y su reglamento): obligación administrativa autónoma frente a la ANA, que habilita jurídicamente la descarga al cuerpo de agua, independientemente de que el efluente cumpla o no el LMP.</li>
+          <li><strong>No deteriorar la calidad ambiental del cuerpo receptor</strong> (D.S. N.° 004-2017-MINAM): estándar de naturaleza ambiental y colectiva, que no se mide sobre la PTAR individualmente, sino sobre el cuerpo de agua como ecosistema.</li>
+        </ol>
+        <p>Esta tercera obligación es la que con mayor frecuencia se pasa por alto: el cumplimiento estricto del LMP individual <strong>no garantiza</strong> automáticamente que el cuerpo receptor mantenga la calidad exigida por el ECA, especialmente en cuencas con múltiples fuentes de vertimiento, caudales ecológicos reducidos o condiciones hidrológicas estacionales adversas.</p>
+      </div>
+
+      <div class="callout callout-vacio">
+        <p class="callout-label">Vacío o tensión normativa</p>
+        <p>La articulación entre la autorización sectorial de vertimiento (ANA) y la verificación de cumplimiento del LMP (autoridad ambiental/de fiscalización) no siempre está sincronizada en la práctica administrativa: pueden existir plantas con autorización de vertimiento vigente que incumplen el LMP, o plantas que cumplen el LMP medido pero no cuentan con autorización de vertimiento formalmente actualizada. Ambas situaciones constituyen incumplimientos normativos autónomos.</p>
+      </div>
+
+      <h2>Relación con los demás componentes</h2>
+      <p>Esta zona cierra el ciclo de la línea de agua y constituye, junto con la línea de lodos, el punto donde el desempeño de toda la planta se hace verificable frente a terceros: usuarios aguas abajo, autoridad ambiental y comunidad. Es, por ello, el componente con mayor exposición a fiscalización y sanción dentro de todo el sistema.</p>
+    </section>
+
+    <!-- ============================== CAP 05 — LÍNEA DE LODOS ============================== -->
+    <section class="view" id="cap05" data-zone="lodos">
+      <p class="eyebrow zone-eyebrow zone-eyebrow--lodos">Capítulo 5 · Línea de lodos</p>
+      <h1>Línea de lodos</h1>
+
+      <figure class="chapter-image">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kl%C3%A4ranlage%20Graz%2001.jpg?width=1200" alt="Digestores de lodos en una planta de tratamiento">
+        <figcaption>Digestores donde se estabilizan los lodos generados en el tratamiento primario y secundario, antes de su posible transformación en biosólido. Fuente: Wikimedia Commons.</figcaption>
+      </figure>
+
+      <h2>Descripción técnica del componente</h2>
+      <p>La línea de lodos comienza en el purgado de los lodos generados durante el tratamiento primario y secundario de la línea de agua, y continúa con su espesamiento, digestión, estabilización, deshidratación, almacenamiento y transporte. Es la línea que gestiona la fracción sólida separada del agua residual.</p>
+
+      <h2>Normas aplicables</h2>
+      <div class="norma-box norma-box--central">
+        <p class="norma-title">Decreto Supremo N.° 015-2017-VIVIENDA <span class="norma-pill">Norma principal</span></p>
+        <p>Reglamento para el reaprovechamiento de los lodos generados en las plantas de tratamiento de aguas residuales. Regula las condiciones bajo las cuales un lodo puede transformarse jurídica y técnicamente en biosólido aprovechable. <a href="#valores" class="inline-link" data-target="valores">Ver tabla de valores →</a></p>
+      </div>
+      <div class="norma-box">
+        <p class="norma-title">Ley de Gestión Integral de Residuos Sólidos (D. Leg. N.° 1278) y su reglamento</p>
+        <p>Aplica de forma supletoria cuando el lodo o subproducto de la operación <strong>no</strong> se reaprovecha como biosólido: en ese supuesto, el lodo debe gestionarse como residuo sólido conforme a su clasificación (peligroso o no peligroso, según corresponda).</p>
+      </div>
+      <div class="norma-box">
+        <p class="norma-title">Protocolo de monitoreo de biosólidos</p>
+        <p>Instrumento técnico complementario que define la metodología, frecuencia y parámetros de muestreo para verificar la calidad del lodo antes de su certificación como biosólido y durante su uso final.</p>
+      </div>
+
+      <h2>Interpretación normativa</h2>
+      <div class="callout callout-interpretacion">
+        <p class="callout-label">Interpretación normativa</p>
+        <p>El D.S. N.° 015-2017-VIVIENDA introduce una lógica de <strong>bifurcación regulatoria</strong> que es la clave para entender esta línea: el destino normativo del lodo depende de si logra o no acreditar la condición de biosólido.</p>
+        <ul class="check-list">
+          <li>Si el lodo <strong>cumple</strong> los parámetros de calidad exigidos y se certifica conforme al procedimiento del reglamento, adquiere la condición de biosólido y puede destinarse a usos como recuperación de suelos degradados, actividades agrícolas o forestales, bajo las condiciones y restricciones específicas que la propia norma establece.</li>
+          <li>Si el lodo <strong>no cumple</strong> esos parámetros, o el titular de la PTAR no opta por el procedimiento de certificación, el lodo permanece bajo el régimen general de residuos sólidos, con las obligaciones correspondientes de manejo, transporte por operador autorizado y disposición final en infraestructura habilitada.</li>
+        </ul>
+        <p>Esta bifurcación tiene una consecuencia práctica relevante: la decisión de invertir en el proceso de estabilización necesario para alcanzar la calidad de biosólido no es solo una decisión técnica u operativa, sino una decisión con efectos jurídicos directos sobre el régimen aplicable, los costos de disposición y las responsabilidades del titular de la planta.</p>
+      </div>
+
+      <div class="callout callout-vacio">
+        <p class="callout-label">Vacío o tensión normativa</p>
+        <p>El reglamento de reaprovechamiento de lodos regula con detalle el destino <em>beneficioso</em> del lodo, pero la articulación con el régimen general de residuos sólidos no siempre resuelve con la misma claridad situaciones intermedias, como lodos parcialmente estabilizados, lodos generados en plantas pequeñas sin capacidad técnica para el proceso de certificación, o lodos con presencia de contaminantes que condicionan su clasificación como residuo peligroso.</p>
+      </div>
+
+      <h2>Relación con los demás componentes</h2>
+      <p>La línea de lodos depende directamente del desempeño de la línea de agua: una mayor eficiencia de remoción de sólidos en el tratamiento primario y secundario implica una mayor generación de lodo a gestionar en esta línea. Asimismo, los procesos de digestión anaerobia que estabilizan el lodo son, con frecuencia, la fuente del biogás que debe gestionarse en la línea de gases.</p>
+    </section>
+
+    <!-- ============================== CAP 06 — LÍNEA DE GASES ============================== -->
+    <section class="view" id="cap06" data-zone="gases">
+      <p class="eyebrow zone-eyebrow zone-eyebrow--gases">Capítulo 6 · Línea de gases</p>
+      <h1>Línea de gases</h1>
+
+      <figure class="chapter-image">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Newtown%20Creek%20Nature%20Walk%20-%20Digester%20Eggs%20and%20Whale%20Creek..jpg?width=1200" alt="Digestores en forma de huevo, característicos de instalaciones de digestión anaerobia y captura de biogás">
+        <figcaption>Digestores de biogás: la doble naturaleza del subproducto gaseoso —recurso energético aprovechable y emisión a mitigar— no está resuelta en una sola norma peruana. Fuente: Wikimedia Commons.</figcaption>
+      </figure>
+
+      <h2>Descripción técnica del componente</h2>
+      <p>La línea de gases comprende el control de olores, la gestión del biogás generado en procesos de digestión anaerobia (cuando el diseño de la planta lo contempla) y, en general, las emisiones asociadas a la descomposición de materia orgánica tanto en la línea de agua como en la línea de lodos. Es, de las tres líneas internas de la PTAR, la que cuenta con <strong>menor desarrollo normativo específico</strong> en el ordenamiento peruano.</p>
+
+      <h2>Normas aplicables</h2>
+      <div class="norma-box">
+        <p class="norma-title">Decreto Legislativo N.° 1280 y su reglamento</p>
+        <p>Marco general del servicio de saneamiento, del cual se derivan las exigencias de operación segura y adecuada de la infraestructura, incluyendo medidas de control de olores y ventilación, sin que exista un desarrollo reglamentario específico y exhaustivo para emisiones gaseosas de PTAR.</p>
+      </div>
+      <div class="norma-box">
+        <p class="norma-title">Ley del Sistema Nacional de Evaluación de Impacto Ambiental (SEIA) y su reglamento</p>
+        <p>Aplica en la etapa de diseño de obras nuevas o ampliaciones de PTAR: obliga a prever los impactos ambientales asociados a olores y emisiones, y a establecer las medidas de mitigación correspondientes en el instrumento de gestión ambiental aprobado para el proyecto.</p>
+      </div>
+
+      <h2>Interpretación normativa</h2>
+      <div class="callout callout-interpretacion">
+        <p class="callout-label">Interpretación normativa</p>
+        <p>A diferencia de la línea de agua (con LMP específico) y de la línea de lodos (con reglamento específico), la línea de gases <strong>no cuenta con un estándar de emisión cuantitativo y específico</strong> para PTAR en el marco normativo peruano vigente. Su control se construye, en la práctica, a partir de dos fuentes indirectas:</p>
+        <ol>
+          <li>El deber general de operación adecuada y segura de la infraestructura sanitaria, del cual se derivan obligaciones de buenas prácticas operativas (ventilación, mantenimiento de digestores, control de olores) sin parámetros numéricos específicos de emisión.</li>
+          <li>La evaluación ambiental previa del proyecto bajo el SEIA, que exige identificar los impactos por olores y emisiones <em>ex ante</em> y comprometer medidas de mitigación, exigibles luego como parte del instrumento de gestión ambiental aprobado —y no como parámetros de cumplimiento periódico equivalentes a un LMP.</li>
+        </ol>
+        <p>En consecuencia, el control de la línea de gases descansa más en la <strong>calidad del diseño y de las medidas de mitigación comprometidas</strong> en el instrumento ambiental del proyecto, que en un estándar de cumplimiento posterior verificable mediante monitoreo periódico estandarizado.</p>
+      </div>
+
+      <div class="callout callout-vacio">
+        <p class="callout-label">Vacío o tensión normativa</p>
+        <p>Esta ausencia de un estándar cuantitativo específico para emisiones gaseosas y olores de PTAR constituye <strong>el vacío normativo más relevante</strong> identificado en este análisis. En la práctica, esto traslada buena parte de la exigencia técnica al criterio de la autoridad ambiental al momento de evaluar el instrumento de gestión ambiental del proyecto, y a las ordenanzas locales o reclamos de la población circundante cuando el control de olores resulta insuficiente. Para plantas existentes que no fueron objeto de una evaluación ambiental moderna, este vacío es aún más evidente.</p>
+      </div>
+
+      <h2>Relación con los demás componentes</h2>
+      <p>La línea de gases es funcionalmente dependiente de la línea de lodos, en particular cuando el diseño de la planta incluye digestión anaerobia como método de estabilización: el biogás generado en ese proceso es, simultáneamente, un subproducto a gestionar (potencial fuente de energía, si se captura) y una fuente de emisión a controlar (si no se captura adecuadamente).</p>
+    </section>
+
+    <!-- ============================== CAP 07 — MAPA INTEGRADO ============================== -->
+    <section class="view" id="cap07" data-zone="neutral">
+      <p class="eyebrow">Capítulo 7</p>
+      <h1>Mapa integrado de la normativa por componente</h1>
+      <p class="lead">Este capítulo reúne, en un solo cuadro, la distribución normativa desarrollada en los capítulos anteriores. Es un instrumento de consulta rápida que no sustituye el análisis interpretativo de cada capítulo.</p>
+
+      <figure class="table-figure">
+        <table class="data-table data-table--map">
+          <thead><tr><th>Componente</th><th>Normas principales</th></tr></thead>
+          <tbody>
+            <tr><td>Conexión domiciliaria / red colectora</td><td>D. Leg. 1280 y su reglamento vigente; Ley N.° 29338 (Recursos Hídricos) y su reglamento, cuando hay relación con vertimientos.</td></tr>
+            <tr><td>Ingreso a la PTAR (afluente)</td><td>D. Leg. 1280 y su reglamento; normativa técnica de saneamiento; control de afluente y medición de caudales.</td></tr>
+            <tr class="row-agua"><td>Línea de agua</td><td>D. Leg. 1280; Norma OS.090 (RNE); D.S. N.° 003-2010-MINAM (LMP de efluentes); SEIA si es proyecto nuevo o ampliación.</td></tr>
+            <tr class="row-agua"><td>Salida de la PTAR</td><td>D.S. N.° 003-2010-MINAM (LMP); Ley N.° 29338 y su reglamento; autorización de vertimiento (ANA).</td></tr>
+            <tr class="row-agua"><td>Cuerpo receptor</td><td>D.S. N.° 004-2017-MINAM (ECA para agua).</td></tr>
+            <tr class="row-lodos"><td>Línea de lodos</td><td>D.S. N.° 015-2017-VIVIENDA (reaprovechamiento de lodos); D. Leg. 1278 (Ley de Gestión Integral de Residuos Sólidos) y su reglamento, si no se reaprovecha; protocolo de monitoreo de biosólidos.</td></tr>
+            <tr class="row-gases"><td>Línea de gases</td><td>D. Leg. 1280 y su reglamento (deber general de operación adecuada); Ley del SEIA y su reglamento (medidas de mitigación en proyectos nuevos o ampliaciones).</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Cuadro 4. Mapa rápido de la normativa aplicable por componente de una PTAR.</figcaption>
+      </figure>
+
+      <h2>Lectura del mapa: tres tipos de norma</h2>
+      <ol class="numbered-list">
+        <li><strong>Normas de prestación del servicio</strong> (D. Leg. 1280 y su reglamento): aparecen transversalmente en casi todos los componentes, porque regulan la operación de la infraestructura como tal.</li>
+        <li><strong>Normas de estándar ambiental específico</strong> (D.S. 003-2010-MINAM, D.S. 004-2017-MINAM, D.S. 015-2017-VIVIENDA): se concentran en los puntos de control —salida de la planta, cuerpo receptor y destino de lodos— y permiten verificar objetivamente el cumplimiento mediante monitoreo.</li>
+        <li><strong>Normas de procedimiento y autorización</strong> (Ley N.° 29338, Ley del SEIA): habilitan jurídicamente la actividad —vertimiento, construcción, ampliación— pero no fijan, por sí mismas, los parámetros técnicos de cumplimiento.</li>
+      </ol>
+
+      <div class="callout callout-interpretacion">
+        <p class="callout-label">Interpretación normativa</p>
+        <p>Esta clasificación tripartita es útil como herramienta diagnóstica: ante cualquier consulta normativa sobre un componente de la PTAR, conviene preguntar primero si lo que se busca es (a) una obligación de operación del servicio, (b) un estándar de cumplimiento ambiental verificable, o (c) un requisito de autorización o procedimiento administrativo.</p>
+      </div>
+
+      <h2>Orden recomendado para el análisis o la redacción técnica</h2>
+      <ol class="numbered-list">
+        <li>Marco conceptual y jerarquía normativa general.</li>
+        <li>Línea de agua, en su secuencia interna: ingreso, proceso, salida.</li>
+        <li>Línea de lodos, en su secuencia interna: generación, estabilización, destino final.</li>
+        <li>Línea de gases, articulada con la línea de lodos y con el instrumento de gestión ambiental del proyecto.</li>
+        <li>Síntesis integrada y conclusiones sobre vacíos o tensiones normativas identificadas.</li>
+      </ol>
+      <p>Este orden es, precisamente, el que sigue la estructura de este trabajo.</p>
+    </section>
+
+    <!-- ============================== CUADRO DE VALORES MÁXIMOS (ENTREGABLE SOLICITADO) ============================== -->
+    <section class="view" id="valores" data-zone="neutral">
+      <p class="eyebrow">Cuadro normativo</p>
+      <h1>Valores máximos de calidad de agua por componente y normativa</h1>
+      <p class="lead">Cuadro consolidado de los valores numéricos exigidos por la normativa peruana en cada punto de control del sistema: efluente de salida (LMP), cuerpo receptor (ECA) y lodos/biosólidos. Los componentes sin estándar cuantitativo —colección, ingreso del afluente y línea de gases— se explican en su capítulo correspondiente y se resumen al final de este cuadro.</p>
+
+      <div class="values-toc">
+        <a href="#tabla-lmp" class="values-toc-item" data-scroll="tabla-lmp"><span class="tag tag-agua">A</span> Efluente de salida — LMP (D.S. 003-2010-MINAM)</a>
+        <a href="#tabla-eca3" class="values-toc-item" data-scroll="tabla-eca3"><span class="tag tag-agua">B</span> Cuerpo receptor — ECA Categoría 3 (D.S. 004-2017-MINAM)</a>
+        <a href="#tabla-eca4" class="values-toc-item" data-scroll="tabla-eca4"><span class="tag tag-agua">C</span> Cuerpo receptor — ECA Categoría 4 (D.S. 004-2017-MINAM)</a>
+        <a href="#tabla-lodos" class="values-toc-item" data-scroll="tabla-lodos"><span class="tag tag-lodos">D</span> Lodos y biosólidos (D.S. 015-2017-VIVIENDA)</a>
+        <a href="#tabla-sin" class="values-toc-item" data-scroll="tabla-sin"><span class="tag tag-gases">E</span> Componentes sin estándar cuantitativo</a>
+      </div>
+
+      <!-- A. LMP EFLUENTE -->
+      <h2 id="tabla-lmp">A. Efluente de salida de la PTAR — Límites Máximos Permisibles</h2>
+      <p><span class="norma-pill">D.S. N.° 003-2010-MINAM</span> — Aplica en el <strong>punto de descarga del efluente tratado</strong>, antes de su disposición final o vertimiento al cuerpo receptor. Es de cumplimiento obligatorio directo del titular de la PTAR.</p>
+      <figure class="table-figure">
+        <table class="data-table data-table--values">
+          <thead><tr><th>Parámetro</th><th>Unidad</th><th>LMP de efluentes para vertidos a cuerpos de agua</th></tr></thead>
+          <tbody>
+            <tr><td>Aceites y grasas</td><td>mg/L</td><td class="num">20</td></tr>
+            <tr><td>Coliformes termotolerantes</td><td>NMP/100 mL</td><td class="num">10 000</td></tr>
+            <tr><td>Demanda Bioquímica de Oxígeno (DBO₅)</td><td>mg/L</td><td class="num">100</td></tr>
+            <tr><td>Demanda Química de Oxígeno (DQO)</td><td>mg/L</td><td class="num">200</td></tr>
+            <tr><td>Potencial de Hidrógeno (pH)</td><td>unidad</td><td class="num">6,5 – 8,5</td></tr>
+            <tr><td>Sólidos Totales en Suspensión</td><td>mg/L</td><td class="num">150</td></tr>
+            <tr><td>Temperatura</td><td>°C</td><td class="num">&lt; 35</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Cuadro 5. LMP para efluentes de PTAR domésticas o municipales. Fuente: D.S. N.° 003-2010-MINAM, Anexo.</figcaption>
+      </figure>
+
+      <!-- B. ECA CATEGORÍA 3 -->
+      <h2 id="tabla-eca3">B. Cuerpo receptor — ECA Categoría 3: riego de vegetales y bebida de animales</h2>
+      <p><span class="norma-pill">D.S. N.° 004-2017-MINAM</span> — Aplica cuando el cuerpo receptor del vertimiento se destina a riego agrícola o bebida de animales. Selección de los parámetros más relevantes para el control de una descarga de PTAR.</p>
+      <figure class="table-figure">
+        <table class="data-table data-table--values">
+          <thead><tr><th>Parámetro</th><th>Unidad</th><th>D1 — Riego de vegetales</th><th>D2 — Bebida de animales</th></tr></thead>
+          <tbody>
+            <tr><td>Aceites y grasas</td><td>mg/L</td><td class="num">5</td><td class="num">10</td></tr>
+            <tr><td>Demanda Bioquímica de Oxígeno (DBO₅)</td><td>mg/L</td><td class="num">15</td><td class="num">15</td></tr>
+            <tr><td>Demanda Química de Oxígeno (DQO)</td><td>mg/L</td><td class="num">40</td><td class="num">40</td></tr>
+            <tr><td>Oxígeno disuelto (valor mínimo)</td><td>mg/L</td><td class="num">≥ 4</td><td class="num">≥ 5</td></tr>
+            <tr><td>Potencial de Hidrógeno (pH)</td><td>unidad</td><td class="num">6,5 – 8,5</td><td class="num">6,5 – 8,4</td></tr>
+            <tr><td>Temperatura</td><td>°C</td><td class="num">Δ 3</td><td class="num">Δ 3</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Cuadro 6. ECA para agua, Categoría 3 (selección de parámetros físico-químicos). Fuente: D.S. N.° 004-2017-MINAM, Anexo.</figcaption>
+      </figure>
+
+      <!-- C. ECA CATEGORÍA 4 -->
+      <h2 id="tabla-eca4">C. Cuerpo receptor — ECA Categoría 4: conservación del ambiente acuático</h2>
+      <p><span class="norma-pill">D.S. N.° 004-2017-MINAM</span> — Aplica cuando el cuerpo receptor es un ecosistema acuático natural (lagunas, lagos, ríos, estuarios o mar) cuya calidad debe protegerse para la vida acuática. Es la categoría más relevante para el caso de plantas que vierten en lagos o lagunas altoandinas.</p>
+      <figure class="table-figure">
+        <div class="table-scroll">
+        <table class="data-table data-table--values">
+          <thead><tr><th>Parámetro</th><th>Unidad</th><th>E1 — Lagunas y lagos</th><th>E2 — Ríos (costa y sierra)</th><th>E2 — Ríos (selva)</th><th>E3 — Estuarios / marino</th></tr></thead>
+          <tbody>
+            <tr><td>Aceites y grasas</td><td>mg/L</td><td class="num">5,0</td><td class="num">5,0</td><td class="num">5,0</td><td class="num">5,0</td></tr>
+            <tr><td>Demanda Bioquímica de Oxígeno (DBO₅)</td><td>mg/L</td><td class="num">5</td><td class="num">10</td><td class="num">10</td><td class="num">10 – 15</td></tr>
+            <tr><td>Oxígeno disuelto (valor mínimo)</td><td>mg/L</td><td class="num">≥ 5</td><td class="num">≥ 5</td><td class="num">≥ 5</td><td class="num">≥ 4</td></tr>
+            <tr><td>Potencial de Hidrógeno (pH)</td><td>unidad</td><td class="num">6,5 – 9,0</td><td class="num">6,5 – 9,0</td><td class="num">6,5 – 9,0</td><td class="num">6,8 – 8,5</td></tr>
+            <tr><td>Sólidos Suspendidos Totales</td><td>mg/L</td><td class="num">≤ 25</td><td class="num">≤ 100</td><td class="num">≤ 400</td><td class="num">≤ 30 – 100</td></tr>
+            <tr><td>Fósforo total</td><td>mg/L</td><td class="num">0,035</td><td class="num">0,05</td><td class="num">0,05</td><td class="num">0,062 – 0,124</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <figcaption>Cuadro 7. ECA para agua, Categoría 4 (selección de parámetros físico-químicos). Fuente: D.S. N.° 004-2017-MINAM, Anexo.</figcaption>
+      </figure>
+
+      <div class="callout callout-interpretacion">
+        <p class="callout-label">Cómo leer las tablas A, B y C juntas</p>
+        <p>Obsérvese que el LMP de salida de la PTAR (cuadro 5) es deliberadamente <strong>menos estricto</strong> que el ECA del cuerpo receptor (cuadros 6 y 7): por ejemplo, el LMP admite hasta 100 mg/L de DBO₅ en el efluente, mientras que el ECA de Categoría 4 exige entre 5 y 15 mg/L en el cuerpo de agua. Esta diferencia no es un error ni una contradicción: el LMP regula la fuente puntual, mientras que el ECA asume que el cuerpo receptor dispone de capacidad de dilución y autodepuración. El riesgo regulatorio aparece quando esa capacidad de dilución es insuficiente —cuerpos de agua pequeños, caudales ecológicos bajos o múltiples fuentes de vertimiento— y el cumplimiento del LMP individual no basta para sostener el ECA del cuerpo receptor.</p>
+      </div>
+
+      <!-- D. LODOS Y BIOSÓLIDOS -->
+      <h2 id="tabla-lodos">D. Línea de lodos — Parámetros para la calificación de biosólidos</h2>
+      <p><span class="norma-pill">D.S. N.° 015-2017-VIVIENDA</span> — Aplica al lodo generado en la PTAR que se pretende certificar y reaprovechar como biosólido de Clase A o Clase B. Si el lodo no cumple estos parámetros, permanece bajo el régimen general de residuos sólidos.</p>
+
+      <h3>D.1 Parámetros de toxicidad química</h3>
+      <figure class="table-figure">
+        <table class="data-table data-table--values">
+          <thead><tr><th>Metal</th><th>Unidad</th><th>Límite — Clase A y Clase B</th></tr></thead>
+          <tbody>
+            <tr><td>Arsénico</td><td>mg/kg ST</td><td class="num">40</td></tr>
+            <tr><td>Cadmio</td><td>mg/kg ST</td><td class="num">40</td></tr>
+            <tr><td>Cromo</td><td>mg/kg ST</td><td class="num">1 200</td></tr>
+            <tr><td>Cobre</td><td>mg/kg ST</td><td class="num">1 500</td></tr>
+            <tr><td>Plomo</td><td>mg/kg ST</td><td class="num">400</td></tr>
+            <tr><td>Mercurio</td><td>mg/kg ST</td><td class="num">17</td></tr>
+            <tr><td>Níquel</td><td>mg/kg ST</td><td class="num">400</td></tr>
+            <tr><td>Zinc</td><td>mg/kg ST</td><td class="num">2 400</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Cuadro 8. Parámetros de toxicidad química en biosólidos (Tabla N.° 2 del Reglamento). ST = materia seca. Fuente: D.S. N.° 015-2017-VIVIENDA.</figcaption>
+      </figure>
+
+      <h3>D.2 Parámetros de higienización (indicadores de contaminación fecal)</h3>
+      <figure class="table-figure">
+        <table class="data-table data-table--values">
+          <thead><tr><th>Indicador</th><th>Unidad</th><th>Límite — Clase A y Clase B</th></tr></thead>
+          <tbody>
+            <tr><td>Escherichia coli</td><td>NMP/1 g ST</td><td class="num">&lt; 1 000</td></tr>
+            <tr><td>Salmonella sp.</td><td>NMP/10 g ST</td><td class="num">&lt; 1</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Cuadro 9. Parámetros de higienización de biosólidos (Tabla N.° 3 del Reglamento). El nivel de higienización también puede demostrarse mediante los procesos previstos en el Anexo I del Reglamento. Fuente: D.S. N.° 015-2017-VIVIENDA.</figcaption>
+      </figure>
+
+      <div class="callout callout-interpretacion">
+        <p class="callout-label">Interpretación normativa</p>
+        <p>A diferencia del LMP de efluentes y del ECA de agua —que distinguen valores numéricos diferenciados por subcategoría—, el D.S. N.° 015-2017-VIVIENDA fija <strong>los mismos límites de toxicidad química e higienización para la Clase A y la Clase B</strong> de biosólidos. La diferencia entre ambas clases no está, entonces, en el valor límite del parámetro, sino en las <em>restricciones de uso final</em>: la Clase A se destina a usos con menores restricciones sanitarias, mientras que la Clase B se aplica con restricciones según la localización del suelo y el tipo de cultivo. Si el lodo excede cualquiera de los valores del Cuadro 8, no puede calificar como biosólido de ninguna clase.</p>
+      </div>
+
+      <!-- E. SIN ESTÁNDAR -->
+      <h2 id="tabla-sin">E. Componentes sin estándar cuantitativo de calidad de agua</h2>
+      <figure class="table-figure">
+        <table class="data-table">
+          <thead><tr><th>Componente</th><th>Por qué no aplica un valor numérico</th></tr></thead>
+          <tbody>
+            <tr><td>Colección domiciliaria / red colectora</td><td>Se regula la admisión al alcantarillado conforme al D. Leg. 1280 (relación contractual prestador–usuario), no la calidad ambiental del agua. Aplicar aquí el LMP de efluentes es un error técnico-normativo frecuente.</td></tr>
+            <tr><td>Ingreso a la PTAR (afluente)</td><td>Se evalúa por compatibilidad operativa con el diseño de la planta (caudal, carga), no por un estándar ambiental. Ni el LMP ni el ECA son exigibles sobre el afluente crudo.</td></tr>
+            <tr><td>Línea de gases</td><td>No existe en el ordenamiento peruano vigente un estándar de emisión cuantitativo específico para olores o biogás de PTAR; el control depende de buenas prácticas operativas (D. Leg. 1280) y de los compromisos de mitigación del instrumento de gestión ambiental (SEIA).</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Cuadro 10. Componentes del sistema sin un valor máximo de calidad de agua exigible directamente.</figcaption>
+      </figure>
+
+      <p class="cover-disclaimer">Los valores numéricos de este cuadro se han verificado contra los textos oficiales de los Decretos Supremos citados (MINAM y Ministerio de Vivienda, Construcción y Saneamiento) y memorias técnicas de PTAR peruanas que los aplican. Tratándose de un instrumento de consulta rápida, se recomienda verificar siempre el valor exacto y la subcategoría aplicable en el texto vigente y actualizado de la norma antes de su uso en un informe técnico o expediente.</p>
+    </section>
+
+    <!-- ============================== CAP 08 — INTERPRETACIÓN GENERAL ============================== -->
+    <section class="view" id="cap08" data-zone="neutral">
+      <p class="eyebrow">Capítulo 8</p>
+      <h1>Interpretación general y conclusiones</h1>
+
+      <h2>Síntesis interpretativa</h2>
+      <ol class="numbered-list">
+        <li><strong>La normativa de una PTAR no es un bloque único, sino un sistema de normas especializadas que se activan según el punto físico y funcional del proceso.</strong> No existe —ni sería técnicamente deseable que existiera— una sola norma que regule integralmente la conexión domiciliaria, el ingreso, el tratamiento del agua, el tratamiento de lodos, el control de gases y la descarga final.</li>
+        <li><strong>El desarrollo normativo no es homogéneo entre líneas.</strong> La línea de agua cuenta con el desarrollo más completo y específico (norma técnica de diseño, LMP de efluente, ECA del cuerpo receptor); la línea de lodos cuenta con un reglamento específico de reaprovechamiento; la línea de gases carece de un estándar cuantitativo propio y depende de normas generales de operación y del instrumento de evaluación ambiental del proyecto.</li>
+        <li><strong>El cumplimiento normativo de una PTAR no se agota en un solo instrumento</strong>, sino que exige verificar simultáneamente obligaciones de naturaleza distinta: de diseño (norma técnica), de resultado (LMP), de autorización (vertimiento) y de calidad ambiental colectiva (ECA del cuerpo receptor).</li>
+      </ol>
+
+      <h2>Vacíos y tensiones normativas identificadas</h2>
+      <ul class="check-list">
+        <li>La ausencia de un estándar cuantitativo específico para emisiones gaseosas y olores de PTAR, que traslada gran parte del control a la discrecionalidad de la evaluación ambiental previa del proyecto.</li>
+        <li>La falta de articulación clara entre el reglamento de reaprovechamiento de lodos y el régimen general de residuos sólidos en situaciones intermedias, como lodos parcialmente estabilizados o generados en plantas de pequeña escala.</li>
+        <li>La posible desincronización práctica entre el cumplimiento del LMP de efluente y la vigencia de la autorización de vertimiento ante la ANA, que constituyen obligaciones autónomas cuyo incumplimiento independiente no se subsana entre sí.</li>
+      </ul>
+
+      <h2>Utilidad de este marco interpretativo</h2>
+      <ul class="check-list">
+        <li>La elaboración de estudios, informes técnicos o trabajos académicos sobre el marco regulatorio de una PTAR concreta.</li>
+        <li>La identificación temprana de los instrumentos de gestión y autorización exigibles en cada etapa de un proyecto de diseño, construcción u operación de una planta.</li>
+        <li>La construcción de una matriz de cumplimiento normativo —componente, subcomponente, norma, criterio aplicable, entidad competente y observación técnica— como instrumento de gestión continua para el titular u operador de la planta.</li>
+      </ul>
+
+      <div class="callout callout-interpretacion">
+        <p class="callout-label">Interpretación normativa</p>
+        <p>El valor de este enfoque no está únicamente en enumerar correctamente las normas aplicables, sino en comprender <em>por qué</em> cada norma corresponde a un punto específico del sistema y <em>qué consecuencia práctica</em> tiene confundir ese orden: aplicar un estándar fuera de su punto de control —como el LMP en la red colectora, o el ECA sobre el efluente— no solo es un error técnico, sino que puede llevar a conclusiones erróneas sobre el nivel real de cumplimiento normativo de una planta.</p>
+      </div>
+    </section>
+
+    <!-- ============================== ANEXOS ============================== -->
+    <section class="view" id="anexos" data-zone="neutral">
+      <p class="eyebrow">Anexos</p>
+      <h1>Anexo A — Glosario de siglas</h1>
+      <figure class="table-figure">
+        <table class="data-table">
+          <thead><tr><th>Sigla</th><th>Significado</th></tr></thead>
+          <tbody>
+            <tr><td>ANA</td><td>Autoridad Nacional del Agua</td></tr>
+            <tr><td>DBO</td><td>Demanda Bioquímica de Oxígeno</td></tr>
+            <tr><td>DQO</td><td>Demanda Química de Oxígeno</td></tr>
+            <tr><td>D. Leg.</td><td>Decreto Legislativo</td></tr>
+            <tr><td>D.S.</td><td>Decreto Supremo</td></tr>
+            <tr><td>ECA</td><td>Estándar de Calidad Ambiental</td></tr>
+            <tr><td>LMP</td><td>Límite Máximo Permisible</td></tr>
+            <tr><td>MINAM</td><td>Ministerio del Ambiente</td></tr>
+            <tr><td>OEFA</td><td>Organismo de Evaluación y Fiscalización Ambiental</td></tr>
+            <tr><td>PTAR</td><td>Planta de Tratamiento de Aguas Residuales</td></tr>
+            <tr><td>RNE</td><td>Reglamento Nacional de Edificaciones</td></tr>
+            <tr><td>SEIA</td><td>Sistema Nacional de Evaluación de Impacto Ambiental</td></tr>
+            <tr><td>SUNASS</td><td>Superintendencia Nacional de Servicios de Saneamiento</td></tr>
+            <tr><td>ST</td><td>Sólidos Totales (materia seca)</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Cuadro 11. Siglas utilizadas en este trabajo.</figcaption>
+      </figure>
+
+      <h1>Anexo B — Referencias normativas consultadas</h1>
+      <ul class="check-list">
+        <li>Decreto Legislativo N.° 1280, que aprueba la Ley Marco de la Gestión y Prestación de los Servicios de Saneamiento, y su Reglamento.</li>
+        <li>Ley N.° 29338, Ley de Recursos Hídricos, y su Reglamento.</li>
+        <li>Decreto Supremo N.° 003-2010-MINAM, que aprueba Límites Máximos Permisibles para los efluentes de Plantas de Tratamiento de Aguas Residuales Domésticas o Municipales.</li>
+        <li>Decreto Supremo N.° 004-2017-MINAM, que aprueba Estándares de Calidad Ambiental (ECA) para Agua y establece disposiciones complementarias.</li>
+        <li>Decreto Supremo N.° 015-2017-VIVIENDA, Reglamento para el Reaprovechamiento de los Lodos Generados en las Plantas de Tratamiento de Aguas Residuales.</li>
+        <li>Decreto Legislativo N.° 1278, Ley de Gestión Integral de Residuos Sólidos, y su Reglamento.</li>
+        <li>Norma Técnica OS.090, Plantas de Tratamiento de Aguas Residuales, del Reglamento Nacional de Edificaciones.</li>
+        <li>Ley del Sistema Nacional de Evaluación de Impacto Ambiental (SEIA) y su Reglamento.</li>
+      </ul>
+      <p class="cover-disclaimer">Las referencias normativas citadas en este trabajo deben verificarse en sus textos vigentes y actualizados, incluyendo eventuales modificatorias posteriores a la fecha de elaboración de este documento, ante las entidades competentes (MINAM, ANA, SUNASS, Ministerio de Vivienda, Construcción y Saneamiento, OEFA), antes de su aplicación a un caso concreto.</p>
+
+      <div class="end-card">
+        <p>Trabajo encargado del curso CIV326 — Plantas de Tratamiento de Aguas</p>
+        <p>Escuela Profesional de Ingeniería Civil — Universidad Nacional del Altiplano</p>
+        <button class="cta-button cta-button--ghost" data-target="portada">Volver a la portada ↑</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
